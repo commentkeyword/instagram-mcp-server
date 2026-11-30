@@ -175,6 +175,13 @@ test('all_posts maps to global scope and passes variants and the agent', async (
   assert.deepEqual(lastApiCall().body, { keyword: 'PRICE', dmMessages: ['a', 'b'], commentReplies: ['Check your DMs!'], aiAgentId: agent, scope: 'global' });
 });
 
+test('DM and story reply triggers go to the API as given', async () => {
+  await client.call('create_keyword', { target: 'all_posts', keyword: 'STORY', dmMessages: ['hi'], dmTriggerEnabled: true, storyReplyTriggerEnabled: true });
+  assert.deepEqual(lastApiCall().body, { keyword: 'STORY', dmMessages: ['hi'], dmTriggerEnabled: true, storyReplyTriggerEnabled: true, scope: 'global' });
+  await client.call('update_keyword', { id: KEYWORD_ID, storyReplyTriggerEnabled: false });
+  assert.deepEqual(requests.at(-1).body, { storyReplyTriggerEnabled: false });
+});
+
 test('invalid arguments are tool errors and never reach the API', async () => {
   const before = requests.length;
   const cases = [
@@ -185,6 +192,7 @@ test('invalid arguments are tool errors and never reach the API', async () => {
     { target: 'next_post', dmMessages: ['hi'] },
     { target: 'next_post', keyword: 'X', dmMessages: ['hi'], aiAgentId: 'not-a-uuid' },
     { target: 'next_post', keyword: 'X', dmMessages: ['hi'], delaySec: 5 },
+    { target: 'all_posts', keyword: 'X', dmMessages: ['hi'], dmTriggerEnabled: 'yes' },
   ];
   for (const args of cases) {
     const result = await client.call('create_keyword', args);
