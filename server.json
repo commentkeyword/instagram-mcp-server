@@ -8,13 +8,13 @@
     "url": "https://github.com/commentkeyword/instagram-mcp-server",
     "source": "github"
   },
-  "version": "0.3.5",
+  "version": "0.3.6",
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/commentkeyword/instagram-mcp-server/releases/download/v0.3.5/commentkeyword-mcp-0.3.5.mcpb",
-      "version": "0.3.5",
-      "fileSha256": "0820a395f8f1d5548434726a399859315bf965d10d15e9b03f83161edcf90b36",
+      "identifier": "https://github.com/commentkeyword/instagram-mcp-server/releases/download/v0.3.6/commentkeyword-mcp-0.3.6.mcpb",
+      "version": "0.3.6",
+      "fileSha256": "8a8c61080185304d5a3314a7e8f1d4df5482e57063ec081d6c1a6101348ea6aa",
       "transport": {
         "type": "stdio"
       },

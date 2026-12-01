@@ -21,8 +21,8 @@ Bump the version in `package.json`, `manifest.json`, `server.json` (both `versio
 
 ```bash
 npx -y @anthropic-ai/mcpb@2.1.2 validate manifest.json
-npx -y @anthropic-ai/mcpb@2.1.2 pack . release/commentkeyword-mcp-0.3.5.mcpb
-openssl dgst -sha256 release/commentkeyword-mcp-0.3.5.mcpb
+npx -y @anthropic-ai/mcpb@2.1.2 pack . release/commentkeyword-mcp-0.3.6.mcpb
+openssl dgst -sha256 release/commentkeyword-mcp-0.3.6.mcpb
 ```
 
 Put the hash in `server.json` → `packages[0].fileSha256` and run `npm test`.
@@ -39,17 +39,17 @@ the entry.
 Tag the final commit once `main` points at it (the bundle in `release/` must be built from that commit):
 
 ```bash
-git tag -a v0.3.5 -m "v0.3.5"
+git tag -a v0.3.6 -m "v0.3.6"
 git push origin main
-git push origin v0.3.5
-gh release create v0.3.5 release/commentkeyword-mcp-0.3.5.mcpb --verify-tag \
-  --title "v0.3.5" --notes "MCP server bundle (MCPB) for Claude Desktop and other MCP clients."
+git push origin v0.3.6
+gh release create v0.3.6 release/commentkeyword-mcp-0.3.6.mcpb --verify-tag \
+  --title "v0.3.6" --notes "MCP server bundle (MCPB) for Claude Desktop and other MCP clients."
 ```
 
 Check the uploaded file:
 
 ```bash
-curl -sL https://github.com/commentkeyword/instagram-mcp-server/releases/download/v0.3.5/commentkeyword-mcp-0.3.5.mcpb | openssl dgst -sha256
+curl -sL https://github.com/commentkeyword/instagram-mcp-server/releases/download/v0.3.6/commentkeyword-mcp-0.3.6.mcpb | openssl dgst -sha256
 ```
 
 ## 3. Prove commentkeyword.com to the MCP Registry (once)
